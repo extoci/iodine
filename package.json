@@ -3,15 +3,19 @@
   "version": "0.0.0-alpha.1",
   "private": true,
   "description": "A local-first scratchpad for AI-assisted work.",
-  "main": "dist-electron/electron/main.js",
   "type": "module",
+  "main": "dist-electron/electron/main.js",
   "scripts": {
     "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
     "dev:web": "vite",
-    "build": "tsc -b && vite build && electron-builder",
-    "build:dir": "tsc -b && vite build && electron-builder --dir",
-    "typecheck": "tsc -b --pretty false",
-    "test": "vitest run",
+    "build": "tsgo -b && vite build && electron-builder",
+    "build:dir": "tsgo -b && vite build && electron-builder --dir",
+    "typecheck": "tsgo -b --pretty false",
+    "lint": "oxlint --deny-warnings .",
+    "lint:fix": "oxlint --fix .",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "test": "bun test ./electron",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -21,17 +25,19 @@
     "uiohook-napi": "^1.5.5"
   },
   "devDependencies": {
+    "@types/bun": "^1.3.14",
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^9.1.2",
     "cross-env": "^7.0.3",
     "electron": "^33.2.1",
     "electron-builder": "^25.1.8",
-    "typescript": "^5.7.2",
+    "oxfmt": "0.61.0",
+    "oxlint": "1.76.0",
     "vite": "^6.0.5",
-    "vitest": "^2.1.8",
     "wait-on": "^8.0.1"
   },
   "build": {

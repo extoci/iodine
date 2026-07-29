@@ -8,7 +8,7 @@
     "outDir": "dist-electron",
     "rootDir": ".",
     "strict": true,
-    "types": ["node"]
+    "types": ["node", "bun"]
   },
   "include": ["electron/**/*.ts", "vite.config.ts"]
 }

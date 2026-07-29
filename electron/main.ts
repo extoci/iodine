@@ -1,6 +1,14 @@
 import {
-  app, BrowserWindow, clipboard, globalShortcut, ipcMain, screen, Tray, Menu,
-  nativeImage, systemPreferences,
+  app,
+  BrowserWindow,
+  clipboard,
+  globalShortcut,
+  ipcMain,
+  screen,
+  Tray,
+  Menu,
+  nativeImage,
+  systemPreferences,
 } from "electron";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,6 +21,10 @@ let window: BrowserWindow | null = null;
 let tray: Tray | null = null;
 let store: JsonStore;
 const shiftGesture = new ShiftGesture();
+
+function isShift(event: UiohookKeyboardEvent) {
+  return event.keycode === UiohookKey.Shift || event.keycode === UiohookKey.ShiftRight;
+}
 
 function placeNearCursor() {
   if (!window) return;
@@ -43,9 +55,6 @@ function captureSelection() {
 }
 
 function startShiftGesture() {
-  const isShift = (event: UiohookKeyboardEvent) =>
-    event.keycode === UiohookKey.Shift || event.keycode === UiohookKey.ShiftRight;
-
   uIOhook.on("keydown", (event) => {
     if (!isShift(event)) shiftGesture.cancel();
   });
@@ -84,23 +93,37 @@ function createWindow() {
   window.on("blur", () => {
     if (process.platform !== "darwin") window?.hide();
   });
-  window.on("closed", () => { window = null; });
+  window.on("closed", () => {
+    window = null;
+  });
 }
 
 function createTray() {
   const icon = nativeImage.createFromDataURL(
     "data:image/svg+xml;base64," +
-      Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"><circle cx="11" cy="11" r="9" fill="#20201e"/><circle cx="11" cy="11" r="3" fill="#f1f0ec"/></svg>').toString("base64"),
+      Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"><circle cx="11" cy="11" r="9" fill="#20201e"/><circle cx="11" cy="11" r="3" fill="#f1f0ec"/></svg>',
+      ).toString("base64"),
   );
   tray = new Tray(icon.resize({ width: 18, height: 18 }));
   tray.setToolTip("Iodine");
-  tray.setContextMenu(Menu.buildFromTemplate([
-    { label: "Open Iodine", accelerator: "CommandOrControl+Shift+Space", click: () => showWindow() },
-    { label: "Capture selection (Left Shift, Right Shift)", click: captureSelection },
-    { label: "Capture clipboard", accelerator: "CommandOrControl+Shift+I", click: () => showWindow(true) },
-    { type: "separator" },
-    { role: "quit" },
-  ]));
+  tray.setContextMenu(
+    Menu.buildFromTemplate([
+      {
+        label: "Open Iodine",
+        accelerator: "CommandOrControl+Shift+Space",
+        click: () => showWindow(),
+      },
+      { label: "Capture selection (Left Shift, Right Shift)", click: captureSelection },
+      {
+        label: "Capture clipboard",
+        accelerator: "CommandOrControl+Shift+I",
+        click: () => showWindow(true),
+      },
+      { type: "separator" },
+      { role: "quit" },
+    ]),
+  );
   tray.on("click", () => showWindow());
 }
 

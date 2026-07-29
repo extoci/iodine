@@ -19,21 +19,26 @@ always-on-top window.
 ## Development
 
 ```sh
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 Run just the renderer in a browser:
 
 ```sh
-npm run dev:web
+bun run dev:web
 ```
 
 Build installers:
 
 ```sh
-npm run build
+bun run build
 ```
+
+The repository uses Bun for dependency management and tests, TypeScript 7's
+native `tsgo` compiler for typechecking, Oxlint for linting, and Oxfmt for
+formatting. CI enforces the frozen `bun.lock`, formatting, lint, types, and
+tests before packaging.
 
 The local data file lives in Electron's per-user app data directory as
 `iodine.json`.

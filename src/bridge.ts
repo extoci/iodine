@@ -28,14 +28,22 @@ const initial: IodineData = {
 const browserBridge: IodineBridge = {
   async load() {
     const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) as IodineData : initial;
+    return saved ? (JSON.parse(saved) as IodineData) : initial;
   },
-  async save(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); },
-  async copy(text) { await navigator.clipboard?.writeText(text); },
-  async clipboard() { return navigator.clipboard?.readText?.() ?? ""; },
+  async save(data) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  },
+  async copy(text) {
+    await navigator.clipboard?.writeText(text);
+  },
+  async clipboard() {
+    return navigator.clipboard?.readText?.() ?? "";
+  },
   async hide() {},
   async setAlwaysOnTop() {},
-  onCapture() { return () => {}; },
+  onCapture() {
+    return () => {};
+  },
 };
 
 export const bridge = window.iodine ?? browserBridge;

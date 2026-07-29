@@ -9,7 +9,10 @@ export class ShiftGesture {
   private previous: { side: ShiftSide; releasedAt: number } | null = null;
   private blockedUntil = 0;
 
-  constructor(private readonly intervalMs = 600, private readonly cooldownMs = 650) {}
+  constructor(
+    private readonly intervalMs = 600,
+    private readonly cooldownMs = 650,
+  ) {}
 
   cancel() {
     this.previous = null;

@@ -25,5 +25,7 @@ export type IodineBridge = {
 };
 
 declare global {
-  interface Window { iodine?: IodineBridge }
+  interface Window {
+    iodine?: IodineBridge;
+  }
 }
