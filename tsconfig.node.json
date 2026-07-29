@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "skipLibCheck": true,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "target": "ES2022",
+    "outDir": "dist-electron",
+    "rootDir": ".",
+    "strict": true,
+    "types": ["node"]
+  },
+  "include": ["electron/**/*.ts", "vite.config.ts"]
+}
