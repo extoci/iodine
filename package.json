@@ -1,6 +1,6 @@
 {
   "name": "iodine",
-  "version": "0.1.0",
+  "version": "0.0.0-alpha.1",
   "private": true,
   "description": "A local-first scratchpad for AI-assisted work.",
   "main": "dist-electron/electron/main.js",
@@ -43,7 +43,9 @@
       "dist-electron/**/*",
       "package.json"
     ],
-    "asarUnpack": ["node_modules/uiohook-napi/**/*"],
+    "asarUnpack": [
+      "node_modules/uiohook-napi/**/*"
+    ],
     "mac": {
       "category": "public.app-category.productivity",
       "target": [
