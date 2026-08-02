@@ -39,14 +39,14 @@ jobs:
             args: --mac --arm64
             artifact: iodine-macos-arm64
             paths: |
-              dist/*.dmg
-              dist/*.zip
+              release/*.dmg
+              release/*.zip
           - os: macos-15-intel
             args: --mac --x64
             artifact: iodine-macos-x64
             paths: |
-              dist/*.dmg
-              dist/*.zip
+              release/*.dmg
+              release/*.zip
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
