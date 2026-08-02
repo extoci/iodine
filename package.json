@@ -1,6 +1,6 @@
 {
   "name": "iodine",
-  "version": "0.0.0-alpha.2",
+  "version": "0.0.0-alpha.3",
   "private": true,
   "description": "A local-first scratchpad for AI-assisted work.",
   "type": "module",
